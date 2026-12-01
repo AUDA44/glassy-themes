@@ -1,0 +1,122 @@
+/* Glassy — rendus des cartes et effets. À importer après glassy-themes.css.
+ * Pilotés par des attributs sur <html> posés par ThemeProvider :
+ *   data-glass="classic|liquid|holo|mat|clay|brutal", --g-gi (intensité du flou),
+ *   data-g-spotlight / ripple / tilt / focus / drift / aurora / grain / depth = "on|off",
+ *   data-motion="auto|on|off". Tous les effets respectent prefers-reduced-motion. */
+:root {
+  --g-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --g-ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --g-ease-std: cubic-bezier(0.2, 0, 0, 1);
+  --g-dur-1: 120ms; --g-dur-2: 240ms; --g-dur-3: 400ms;
+  --g-gi: 1;
+}
+
+/* ---------- Intensité du flou ---------- */
+.glass { -webkit-backdrop-filter: blur(calc(var(--g-blur) * var(--g-gi))) saturate(var(--g-sat, 100%)); backdrop-filter: blur(calc(var(--g-blur) * var(--g-gi))) saturate(var(--g-sat, 100%)); }
+
+/* ---------- Rendus des cartes ---------- */
+[data-glass="liquid"] .glass {
+  -webkit-backdrop-filter: blur(calc(var(--g-blur) * var(--g-gi) * 0.35)) saturate(150%) brightness(1.04);
+  backdrop-filter: blur(calc(var(--g-blur) * var(--g-gi) * 0.35)) url(#glassyLiquid) saturate(150%) brightness(1.04);
+  box-shadow: var(--g-shadow), inset 1px 1px 0 rgba(255,255,255,0.35), inset -1px -1px 0 rgba(255,255,255,0.1), inset 0 0 24px rgba(255,255,255,0.06);
+}
+[data-mode="light"][data-glass="liquid"] .glass { box-shadow: var(--g-shadow), inset 1px 1px 0 rgba(255,255,255,0.95), inset -1px -1px 0 rgba(0,0,0,0.05), inset 0 0 24px rgba(255,255,255,0.4); }
+[data-glass="mat"] .glass { background: var(--g-glass-solid); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: 0 1px 2px rgba(0,0,0,0.16), 0 10px 28px rgba(0,0,0,0.14); }
+[data-glass="clay"] .glass { background: color-mix(in srgb, var(--g-glass-solid) 90%, var(--g-accent)); border-color: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; border-radius: 28px;
+  box-shadow: 0 20px 40px -16px rgba(0,0,0,0.55), inset 0 2px 3px rgba(255,255,255,0.16), inset 0 -8px 16px rgba(0,0,0,0.3); }
+[data-mode="light"][data-glass="clay"] .glass { box-shadow: 0 20px 36px -16px color-mix(in srgb, var(--g-accent) 45%, transparent), inset 0 3px 4px #fff, inset 0 -8px 16px rgba(0,0,0,0.07); }
+[data-glass="brutal"] .glass { background: var(--g-glass-solid); -webkit-backdrop-filter: none; backdrop-filter: none; border: 2.5px solid var(--g-text); box-shadow: 6px 6px 0 var(--g-accent); border-radius: min(var(--g-r-card), 10px); }
+@property --g-holo { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes g-holo { to { --g-holo: 360deg; } }
+[data-glass="holo"] .glass { border: 2px solid transparent;
+  background: linear-gradient(125deg, rgba(255,255,255,0.07), transparent 38%, rgba(255,154,213,0.07) 68%, rgba(154,209,255,0.08)) padding-box,
+              linear-gradient(var(--g-glass-solid), var(--g-glass-solid)) padding-box,
+              conic-gradient(from var(--g-holo), #ff9ad5, #9ad1ff, #a5ffcf, #fff3a0, #d9a5ff, #ff9ad5) border-box;
+  animation: g-holo 14s linear infinite; }
+
+/* ---------- Reflet lumineux (useSpotlight) ---------- */
+:root { --g-spec-ring: rgba(255, 255, 255, 0.55); }
+[data-mode="light"] { --g-spec-ring: color-mix(in srgb, var(--g-accent) 55%, transparent); }
+[data-g-spotlight="on"] .glass.g-lit::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, -40%), var(--g-spec-ring), transparent 55%);
+  -webkit-mask: linear-gradient(rgba(0,0,0,0.38) 0 0) border-box, linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0) border-box; -webkit-mask-composite: source-over, xor;
+  mask: linear-gradient(rgba(0,0,0,0.38) 0 0) border-box, linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0) border-box; mask-composite: add, exclude;
+  animation: g-fade var(--g-dur-3) var(--g-ease-std);
+}
+@keyframes g-fade { from { opacity: 0; } }
+
+/* ---------- Onde au clic (useRipple) ---------- */
+.g-rpl { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; pointer-events: none; }
+.g-rpl i { position: absolute; width: var(--d); height: var(--d); left: var(--x); top: var(--y); margin: calc(var(--d) / -2) 0 0 calc(var(--d) / -2); border-radius: 50%;
+  background: currentColor; opacity: 0.22; transform: scale(0); animation: g-ripple 520ms var(--g-ease-out) forwards; }
+@keyframes g-ripple { to { transform: scale(1); opacity: 0; } }
+:where(button, [role="button"]):active { transform: scale(0.97); }
+:where(button, [role="button"]) { transition: transform var(--g-dur-1) var(--g-ease-std); }
+
+/* ---------- Inclinaison 3D (useTilt, éléments [data-tilt]) ---------- */
+[data-g-tilt="on"] [data-tilt] { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 420ms var(--g-ease-out); }
+[data-g-tilt="on"] [data-tilt].g-tilting { transition: transform 90ms linear; }
+
+/* ---------- Mise en avant (conteneur .glass-group) ---------- */
+[data-g-focus="on"] .glass-group > .glass { transition: opacity var(--g-dur-2) var(--g-ease-std), filter var(--g-dur-2) var(--g-ease-std); }
+@media (hover: hover) { [data-g-focus="on"] .glass-group:has(> .glass:hover) > .glass:not(:hover) { opacity: 0.74; filter: saturate(0.7); } }
+
+/* ---------- Halos vivants ---------- */
+@keyframes g-drift1 { 50% { transform: translate(8vw, 6vh) scale(1.12); } 100% { transform: translate(-4vw, 10vh) scale(0.94); } }
+@keyframes g-drift2 { 50% { transform: translate(-10vw, -8vh) scale(0.9); } 100% { transform: translate(6vw, -4vh) scale(1.1); } }
+@keyframes g-drift3 { 50% { transform: translate(-6vw, 12vh) scale(1.15); } 100% { transform: translate(4vw, -6vh) scale(0.95); } }
+[data-g-drift="on"] .glassy-halos i:nth-child(1) { animation: g-drift1 38s ease-in-out infinite alternate; }
+[data-g-drift="on"] .glassy-halos i:nth-child(2) { animation: g-drift2 46s ease-in-out infinite alternate; }
+[data-g-drift="on"] .glassy-halos i:nth-child(3) { animation: g-drift3 42s ease-in-out infinite alternate; }
+
+/* ---------- Profondeur (useDepth) ---------- */
+.glassy-halos i:nth-child(1) { translate: calc(var(--g-px, 0) * 34px) calc(var(--g-py, 0) * 34px); }
+.glassy-halos i:nth-child(2) { translate: calc(var(--g-px, 0) * -24px) calc(var(--g-py, 0) * -24px); }
+.glassy-halos i:nth-child(3) { translate: calc(var(--g-px, 0) * 18px) calc(var(--g-py, 0) * 18px); }
+
+/* ---------- Liseré aurore (classe .glass-aurora) ---------- */
+@property --g-ang { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes g-aurora { to { --g-ang: 360deg; } }
+[data-g-aurora="on"] .glass-aurora { position: relative; isolation: isolate; }
+[data-g-aurora="on"] .glass-aurora::after {
+  content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1.5px; pointer-events: none; z-index: 1;
+  background: conic-gradient(from var(--g-ang), transparent 0 40%, var(--g-c1) 55%, var(--g-c2) 68%, var(--g-c3) 80%, transparent 92%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: g-aurora 7s linear infinite; opacity: 0.9;
+}
+
+/* ---------- Grain ---------- */
+.glassy-grain { position: fixed; inset: 0; z-index: 0; pointer-events: none; display: none; opacity: 0.07; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 1.4 -0.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+[data-mode="light"] .glassy-grain { opacity: 0.1; mix-blend-mode: multiply; }
+[data-g-grain="on"] .glassy-grain { display: block; }
+
+/* ---------- Pause et animations réduites ---------- */
+.g-paused *, .g-paused *::before, .g-paused *::after { animation-play-state: paused !important; }
+[data-motion="off"] *, [data-motion="off"] *::before, [data-motion="off"] *::after { animation: none !important; }
+[data-motion="off"] [data-tilt] { transform: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  [data-motion="auto"] .glass, [data-motion="auto"] .glassy-halos i, [data-motion="auto"] .glass-aurora::after, [data-motion="auto"] .g-rpl { animation: none !important; }
+  [data-motion="auto"] [data-tilt] { transform: none !important; }
+  [data-motion="auto"] .glassy-decor * { animation: none !important; }
+}
+
+/* ---------- Transitions cinéma (cinema.ts) ---------- */
+@property --vt-r { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@property --wr { syntax: '<length>'; inherits: false; initial-value: 0px; }
+html.g-wow-vt::view-transition-group(root) { animation-duration: 1.05s; }
+html.g-wow-vt::view-transition-new(root) { animation: g-wow-reveal 1.05s cubic-bezier(0.7, 0, 0.2, 1) both;
+  -webkit-mask-image: radial-gradient(circle at var(--vt-x, 50%) var(--vt-y, 50%), #000 calc(var(--vt-r) - 110px), transparent var(--vt-r));
+  mask-image: radial-gradient(circle at var(--vt-x, 50%) var(--vt-y, 50%), #000 calc(var(--vt-r) - 110px), transparent var(--vt-r)); }
+html.g-wow-vt::view-transition-old(root) { transform-origin: var(--vt-x, 50%) var(--vt-y, 50%); animation: g-wow-recede 1.05s cubic-bezier(0.7, 0, 0.2, 1) both; }
+@keyframes g-wow-reveal { from { --vt-r: 0px; filter: saturate(1.8) brightness(1.2); } 55% { filter: saturate(1.3) brightness(1.06); } to { --vt-r: 170vmax; filter: none; } }
+@keyframes g-wow-recede { to { transform: scale(0.92); filter: blur(10px) brightness(0.65) saturate(0.7); } }
+.g-wow-wave { position: fixed; inset: 0; z-index: 80; pointer-events: none;
+  background: radial-gradient(circle at var(--wx) var(--wy), transparent calc(var(--wr) - 120px), color-mix(in srgb, var(--g-accent) 70%, transparent) calc(var(--wr) - 70px), color-mix(in srgb, var(--g-accent) 22%, transparent) calc(var(--wr) - 40px), transparent var(--wr));
+  animation: g-wow-wave 1.05s cubic-bezier(0.7, 0, 0.2, 1) forwards; }
+@keyframes g-wow-wave { from { --wr: 0px; opacity: 1; } 75% { opacity: 0.85; } to { --wr: 170vmax; opacity: 0; } }
+html.g-wow-cascade .glassy-app .glass { animation: g-wow-card 0.85s cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: calc(var(--g-wow-i, 0) * 60ms + 140ms); }
+@keyframes g-wow-card { from { opacity: 0; transform: perspective(1000px) rotateX(24deg) translateY(30px) scale(0.95); } }
+@media (prefers-reduced-motion: reduce) { html.g-wow-cascade .glassy-app .glass, .g-wow-wave { animation: none !important; } .g-wow-wave { display: none; } }
