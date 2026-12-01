@@ -55,7 +55,7 @@
   window.GlassyThemes = [
     { id: 'glassy', name: 'Glassy', cat: 'Essentiels', desc: 'Violet, menthe, rose', sw: ['#8B7CFF', '#23A99B', '#D4628F'] },
     { id: 'orange', name: 'Orange', cat: 'Essentiels', desc: 'Orange vif et bleu ciel', sw: ['#FF7900', '#4BB4E6', '#0D0D0D'] },
-    { id: 'mystere', name: 'Mystère', cat: 'Originaux', desc: 'Papier quadrillé, bordeaux et bleu', sw: ['#8E1420', '#A9C8F2', '#F3F1EA'], font: 'family=Rammetto+One&family=Archivo:wght@400;500;600;700;800' },
+    { id: 'mystere', name: 'Mystère', cat: 'Originaux', desc: 'Nuit violette, or ancien et énigmes', sw: ['#E3B65B', '#9B7BE0', '#140B22'], font: 'family=Cinzel:wght@500;700&family=Manrope:wght@400;500;600;700;800' },
     { id: 'ardoise', name: 'Ardoise', cat: 'Essentiels', desc: 'Gris ardoise sobre et bleu doux', sw: ['#171B21', '#7AA2F7', '#E8ECF1'] },
     { id: 'azur', name: 'Azur', cat: 'Essentiels', desc: 'Bleu ciel lumineux', sw: ['#38BDF8', '#0369A1', '#F0F9FF'], decor: 'spotlight' },
     { id: 'valentin', name: 'Saint-Valentin', cat: 'Saisons et fêtes', desc: '1–14 févr. · Rose et cœurs', sw: ['#FF5C8A', '#B5246A', '#FFC2D1'], font: 'family=DM+Serif+Display&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800' },
@@ -1927,50 +1927,50 @@ ${block("light")}
   --tag: #D6006A; --tag2: #0A0A0A;
 }
 
-/* ============ THÈME MYSTÈRE (papier quadrillé, bordeaux et bleu layette) ============ */
+/* ============ THÈME MYSTÈRE (nuit violette, or ancien, objets d'enquête qui se dessinent) ============ */
 [data-theme="mystere"] {
-  --font-body: 'Archivo', system-ui, sans-serif;
-  --font-display: 'Rammetto One', 'Arial Black', 'Archivo Black', Impact, sans-serif; --display-weight: 400; --display-track: 0;
-  --blur: 10px; --r-card: 18px; --r-panel: 20px; --r-ctl: 12px; --r-nav: 12px; --r-avatar: 10px; --r-logo: 10px;
+  --font-body: 'Manrope', system-ui, sans-serif;
+  --font-display: 'Cinzel', 'Trajan Pro', Georgia, serif; --display-weight: 700; --display-track: 0.04em;
+  --blur: 18px; --r-card: 16px; --r-panel: 18px; --r-ctl: 10px; --r-nav: 10px; --r-avatar: 50%; --r-logo: 50%;
 }
-[data-theme="mystere"] h1 { font-size: 30px; color: var(--title); background: linear-gradient(transparent 48%, var(--marker) 48%, var(--marker) 94%, transparent 94%); padding: 0 8px; margin-left: -8px; }
-[data-theme="mystere"] h2 { font-size: 17px; color: var(--title); }
-[data-theme="mystere"] .kpi-val, [data-theme="mystere"] .big { font-family: var(--font-display); font-weight: 400; letter-spacing: 0; }
+[data-theme="mystere"] h1 { font-size: 30px; color: var(--title); text-shadow: 0 0 24px var(--title-glow); }
+[data-theme="mystere"] h2 { font-size: 16px; color: var(--title); }
+[data-theme="mystere"] .kpi-val, [data-theme="mystere"] .big { font-family: var(--font-display); font-weight: 700; letter-spacing: 0.02em; }
 [data-theme="mystere"][data-mode="light"] {
-  --bg: linear-gradient(rgba(232,160,110,0.3) 1px, transparent 1px) 0 0 / 34px 34px, linear-gradient(90deg, rgba(232,160,110,0.3) 1px, transparent 1px) 0 0 / 34px 34px, #F3F1EA;
-  --text: #111111; --muted: rgba(17,17,17,0.68); --title: #8E1420; --marker: #A9C8F2;
-  --glass: rgba(255,253,247,0.62); --glass-solid: rgba(255,253,247,0.97); --border: rgba(17,17,17,0.12);
-  --shadow: 6px 6px 0 #A9C8F2, 0 10px 30px rgba(142,20,32,0.08);
-  --chip: rgba(255,253,247,0.75); --chip-border: rgba(17,17,17,0.14);
-  --grid: rgba(17,17,17,0.08); --track: rgba(17,17,17,0.08);
-  --accent: #8E1420; --on-accent: #A9C8F2; --line: #8E1420; --area: 0.18;
-  --halo1: #A9C8F2; --h1o: 0.35; --halo2: #F2B48A; --h2o: 0.25; --halo3: #8E1420; --h3o: 0.07;
-  --good: #1F7A4D; --bad: #B34700;
-  --c1: #8E1420; --c2: #A9C8F2; --c3: #111111; --c4: #E8A06E;
+  --bg: radial-gradient(900px 520px at 80% -10%, rgba(107,63,160,0.10), transparent 60%), radial-gradient(800px 600px at -5% 105%, rgba(184,134,43,0.14), transparent 60%), linear-gradient(180deg, #F6F0E3 0%, #EDE3CF 100%);
+  --text: #1C1426; --muted: rgba(28,20,38,0.7); --title: #4B2A7B; --title-glow: rgba(184,134,43,0.25);
+  --glass: rgba(255,251,242,0.6); --glass-solid: rgba(255,251,242,0.97); --border: rgba(75,42,123,0.14);
+  --shadow: 0 12px 34px rgba(75,42,123,0.12), inset 0 1px 0 rgba(255,255,255,0.7);
+  --chip: rgba(255,251,242,0.75); --chip-border: rgba(28,20,38,0.14);
+  --grid: rgba(28,20,38,0.08); --track: rgba(28,20,38,0.08);
+  --accent: #6B3FA0; --on-accent: #FFF8EA; --line: #6B3FA0; --area: 0.16;
+  --halo1: #C9A8F0; --h1o: 0.35; --halo2: #E8C47A; --h2o: 0.35; --halo3: #6B3FA0; --h3o: 0.08;
+  --good: #17663F; --bad: #B03A2E;
+  --c1: #6B3FA0; --c2: #946414; --c3: #1C1426; --c4: #2F8F86;
   --ok-bg: rgba(31,122,77,0.1); --ok-fg: #1A6B43; --ok-bd: rgba(31,122,77,0.3);
-  --wait-bg: rgba(169,200,242,0.45); --wait-fg: #1E3F73; --wait-bd: rgba(80,120,180,0.4);
-  --fail-bg: rgba(142,20,32,0.1); --fail-fg: #8E1420; --fail-bd: rgba(142,20,32,0.35);
-  --nav-on: rgba(169,200,242,0.55); --nav-on-border: rgba(17,17,17,0.08);
-  --logo-bg: #8E1420; --logo-fg: #A9C8F2; --progress: #8E1420;
-  --doodle1: #8E1420; --doodle2: #7FA8E0;
+  --wait-bg: rgba(184,134,43,0.16); --wait-fg: #6E4A0C; --wait-bd: rgba(184,134,43,0.4);
+  --fail-bg: rgba(176,58,46,0.1); --fail-fg: #9A2F24; --fail-bd: rgba(176,58,46,0.35);
+  --nav-on: rgba(107,63,160,0.14); --nav-on-border: rgba(107,63,160,0.25);
+  --logo-bg: #4B2A7B; --logo-fg: #F0CF86; --progress: linear-gradient(90deg, #6B3FA0, #B8862B);
+  --doodle1: #A8761E; --doodle2: #6B3FA0;
 }
 [data-theme="mystere"][data-mode="dark"] {
-  --bg: linear-gradient(rgba(169,200,242,0.08) 1px, transparent 1px) 0 0 / 34px 34px, linear-gradient(90deg, rgba(169,200,242,0.08) 1px, transparent 1px) 0 0 / 34px 34px, #1A0A0E;
-  --text: #F3F1EA; --muted: rgba(243,241,234,0.72); --title: #A9C8F2; --marker: #8E1420;
-  --glass: rgba(243,241,234,0.06); --glass-solid: rgba(40,16,22,0.96); --border: rgba(169,200,242,0.22);
-  --shadow: 6px 6px 0 rgba(142,20,32,0.9), 0 10px 30px rgba(0,0,0,0.4);
-  --chip: rgba(243,241,234,0.07); --chip-border: rgba(243,241,234,0.16);
-  --grid: rgba(243,241,234,0.1); --track: rgba(243,241,234,0.1);
-  --accent: #A9C8F2; --on-accent: #5A0A14; --line: #A9C8F2; --area: 0.35;
-  --halo1: #8E1420; --h1o: 0.45; --halo2: #A9C8F2; --h2o: 0.16; --halo3: #E8A06E; --h3o: 0.14;
+  --bg: radial-gradient(1100px 600px at 75% -10%, rgba(155,123,224,0.2), transparent 60%), radial-gradient(900px 620px at -5% 110%, rgba(227,182,91,0.1), transparent 60%), linear-gradient(180deg, #140B22 0%, #0C0714 100%);
+  --text: #F4EEE2; --muted: rgba(244,238,226,0.72); --title: #E3B65B; --title-glow: rgba(227,182,91,0.35);
+  --glass: rgba(244,238,226,0.06); --glass-solid: rgba(28,16,40,0.96); --border: rgba(227,182,91,0.22);
+  --shadow: 0 12px 40px rgba(0,0,0,0.5), inset 0 1px 0 rgba(244,238,226,0.08);
+  --chip: rgba(244,238,226,0.07); --chip-border: rgba(244,238,226,0.16);
+  --grid: rgba(244,238,226,0.1); --track: rgba(244,238,226,0.1);
+  --accent: #E3B65B; --on-accent: #1A0F24; --line: #E3B65B; --area: 0.3;
+  --halo1: #9B7BE0; --h1o: 0.4; --halo2: #E3B65B; --h2o: 0.14; --halo3: #3A1F66; --h3o: 0.5;
   --good: #8FE0B0; --bad: #FF9A8A;
-  --c1: #A9C8F2; --c2: #D2394A; --c3: #F3F1EA; --c4: #E8A06E;
+  --c1: #E3B65B; --c2: #9B7BE0; --c3: #F4EEE2; --c4: #5FC9C0;
   --ok-bg: rgba(143,224,176,0.14); --ok-fg: #9FE6BC; --ok-bd: rgba(143,224,176,0.35);
-  --wait-bg: rgba(169,200,242,0.16); --wait-fg: #BFD6F6; --wait-bd: rgba(169,200,242,0.4);
+  --wait-bg: rgba(155,123,224,0.18); --wait-fg: #CDBDF5; --wait-bd: rgba(155,123,224,0.45);
   --fail-bg: rgba(210,57,74,0.2); --fail-fg: #FFA3AE; --fail-bd: rgba(210,57,74,0.45);
-  --nav-on: rgba(142,20,32,0.55); --nav-on-border: rgba(169,200,242,0.2);
-  --logo-bg: #A9C8F2; --logo-fg: #5A0A14; --progress: #A9C8F2;
-  --doodle1: #D2394A; --doodle2: #A9C8F2;
+  --nav-on: rgba(155,123,224,0.28); --nav-on-border: rgba(227,182,91,0.3);
+  --logo-bg: #E3B65B; --logo-fg: #1A0F24; --progress: linear-gradient(90deg, #9B7BE0, #E3B65B);
+  --doodle1: #E3B65B; --doodle2: #9B7BE0;
 }
 
 /* ============ 20 THÈMES GÉNÉRÉS (Originaux, Premium, Haut de gamme, Fantaisie, Extra) ============ */
@@ -11269,18 +11269,21 @@ html.wow-cascade .halo { animation: wow-bloom 1.3s cubic-bezier(0.2, 0.8, 0.2, 1
   }
 
   function buildMystere() {
+    // Objets d'enquête tracés à l'encre dorée : clé, serrure, œil, loupe, lune, point d'interrogation, constellation
     var P = {
-      whisk: 'M14 94 L44 62 M44 62 C 50 38, 70 18, 90 12 C 94 22, 74 46, 44 62 M44 62 C 60 40, 76 24, 90 12 M44 62 C 66 52, 84 32, 90 12',
-      lemon: 'M50 8 A42 42 0 1 0 50.1 8 M50 17 A33 33 0 1 0 50.1 17 M50 50 L50 22 M50 50 L76 40 M50 50 L68 74 M50 50 L32 74 M50 50 L24 40',
-      arrow: 'M6 30 C 18 72, 60 84, 92 62 M92 62 L76 56 M92 62 L82 76',
-      sparkle: 'M50 8 L56 44 L92 50 L56 56 L50 92 L44 56 L8 50 L44 44 Z',
-      spoon: 'M14 90 L58 44 M58 44 C 52 28, 68 10, 84 12 C 94 22, 84 42, 66 46 C 63 47, 60 46, 58 44',
-      squiggle: 'M6 50 C 18 30, 30 70, 42 50 S 66 30, 78 50 S 94 66, 96 50'
+      key: 'M24 36 A14 14 0 1 0 24.1 36 M38 50 L92 50 M80 50 L80 62 M90 50 L90 60',
+      keyhole: 'M50 18 A15 15 0 1 0 50.1 18 M44 44 L36 84 L64 84 L56 44',
+      eye: 'M8 50 C 28 22, 72 22, 92 50 C 72 78, 28 78, 8 50 Z M50 38 A12 12 0 1 0 50.1 38',
+      loupe: 'M40 12 A28 28 0 1 0 40.1 12 M60 60 L90 90',
+      moon: 'M62 10 A40 40 0 1 0 90 66 A32 32 0 1 1 62 10 Z',
+      ask: 'M34 34 C 34 12, 68 12, 66 34 C 64 48, 50 48, 50 64 M50 82 L50 83',
+      stars: 'M8 72 L30 42 L54 54 L72 20 L94 36 M30 42 L30 43 M54 54 L54 55 M72 20 L72 21',
+      sparkle: 'M50 8 L56 44 L92 50 L56 56 L50 92 L44 56 L8 50 L44 44 Z'
     };
     var items = [
-      ['whisk', 78, 62, 150, 'var(--doodle1)', 0.7], ['lemon', 84, 6, 120, 'var(--doodle1)', 0.6], ['arrow', 4, 80, 120, 'var(--doodle2)', 0.85],
-      ['sparkle', 2, 34, 46, 'var(--doodle2)', 0.8], ['sparkle', 92, 40, 34, 'var(--doodle1)', 0.6], ['spoon', 46, 86, 90, 'var(--doodle2)', 0.6],
-      ['squiggle', 30, 2, 110, 'var(--doodle2)', 0.7], ['lemon', 2, 4, 70, 'var(--doodle2)', 0.5]
+      ['eye', 76, 60, 150, 'var(--doodle1)', 0.45], ['moon', 86, 5, 110, 'var(--doodle1)', 0.5], ['key', 3, 80, 120, 'var(--doodle2)', 0.55],
+      ['ask', 2, 32, 70, 'var(--doodle1)', 0.5], ['sparkle', 93, 42, 30, 'var(--doodle1)', 0.55], ['loupe', 46, 86, 90, 'var(--doodle2)', 0.45],
+      ['stars', 30, 2, 120, 'var(--doodle2)', 0.5], ['keyhole', 3, 4, 70, 'var(--doodle1)', 0.4]
     ];
     var r = rng(77);
     document.getElementById('decorMystere').innerHTML = items.map(function (it, i) {

@@ -9,7 +9,7 @@ export const GLASSY_BASE_FONTS = "family=Manrope:wght@400;500;600;700;800";
 export const GLASSY_THEMES: GlassyTheme[] = [
   { id: "glassy", name: "Glassy", category: "Essentiels", description: "Violet, menthe, rose", swatches: ["#8B7CFF","#23A99B","#D4628F"] },
   { id: "orange", name: "Orange", category: "Essentiels", description: "Orange vif et bleu ciel", swatches: ["#FF7900","#4BB4E6","#0D0D0D"] },
-  { id: "mystere", name: "Mystère", category: "Originaux", description: "Papier quadrillé, bordeaux et bleu", swatches: ["#8E1420","#A9C8F2","#F3F1EA"], fonts: "family=Rammetto+One&family=Archivo:wght@400;500;600;700;800" },
+  { id: "mystere", name: "Mystère", category: "Originaux", description: "Nuit violette, or ancien et énigmes", swatches: ["#E3B65B","#9B7BE0","#140B22"], fonts: "family=Cinzel:wght@500;700&family=Manrope:wght@400;500;600;700;800" },
   { id: "ardoise", name: "Ardoise", category: "Essentiels", description: "Gris ardoise sobre et bleu doux", swatches: ["#171B21","#7AA2F7","#E8ECF1"] },
   { id: "azur", name: "Azur", category: "Essentiels", description: "Bleu ciel lumineux", swatches: ["#38BDF8","#0369A1","#F0F9FF"], decor: "spotlight" },
   { id: "valentin", name: "Saint-Valentin", category: "Saisons et fêtes", description: "1–14 févr. · Rose et cœurs", swatches: ["#FF5C8A","#B5246A","#FFC2D1"], fonts: "family=DM+Serif+Display&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800" },

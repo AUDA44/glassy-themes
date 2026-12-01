@@ -1,5 +1,9 @@
 # Historique
 
+## v3.1 (décembre 2026)
+
+Nouveau thème Mystère : nuit violette, or ancien, typo Cinzel, et des objets d'enquête qui se dessinent à l'encre dorée (clé, serrure, œil, loupe, lune, constellation). Il remplace l'ancien Mystère au papier quadrillé.
+
 ## v3 (novembre 2026)
 
 Thème Zénith : soleil et lune en temps réel, météo Open-Meteo, vent sur quatre niveaux, prévisions à six heures, et une vitre vivante (gouttes, givre, buée à essuyer, éclairs).
