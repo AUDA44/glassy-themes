@@ -57,6 +57,6 @@ docs/captures/           les images de ce README
 
 ## Remerciements
 
-Le style du menu latéral s'inspire d'un visuel « Glassy SideBar V5 » vu sur TikTok. Les calculs de position du soleil et de la lune reprennent les formules publiées par Vladimir Agafonkin dans [SunCalc](https://github.com/mourner/suncalc) (licence BSD-2). Polices servies par Google Fonts, sous licence SIL Open Font License.
+Le style du menu latéral s'inspire d'un visuel « Glassy SideBar V5 » vu sur TikTok. Les calculs de position du soleil et de la lune reprennent les formules publiées par Vladimir Agafonkin dans [SunCalc](https://github.com/mourner/suncalc) (licence BSD-2, voir [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)). Polices servies par Google Fonts, sous licence SIL Open Font License.
 
 Fait par David Audiger, à Nantes. Les retours et les idées de thèmes sont bienvenus dans les issues.

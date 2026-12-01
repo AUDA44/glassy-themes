@@ -1,6 +1,10 @@
 /* Zénith — moteur du ciel : soleil et lune calculés sur l'appareil (formules astronomiques classiques,
  * précision de l'ordre de la minute), météo Open-Meteo, vent, prévisions et couleurs d'interface conformes WCAG.
- * Aucune dépendance. Utilisable côté navigateur (React ou non). */
+ * Aucune dépendance. Utilisable côté navigateur (React ou non).
+ *
+ * Les calculs du soleil et de la lune sont adaptés de SunCalc (https://github.com/mourner/suncalc),
+ * Copyright (c) 2014, Vladimir Agafonkin. All rights reserved. Licence BSD-2-Clause,
+ * texte complet dans THIRD-PARTY-NOTICES.md à la racine du dépôt glassy-themes. */
 
 // ---------- Astronomie ----------
 const RAD = Math.PI / 180, DAY_MS = 864e5, J1970 = 2440588, J2000 = 2451545, OBL = RAD * 23.4397;
