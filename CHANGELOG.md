@@ -4,6 +4,8 @@
 
 Nouveau thème Mystère : nuit violette, or ancien, typo Cinzel, et des objets d'enquête qui se dessinent à l'encre dorée (clé, serrure, œil, loupe, lune, constellation). Il remplace l'ancien Mystère au papier quadrillé.
 
+Polices auto-hébergées (44 familles, sous-ensemble latin, 2 Mo) à la place de Google Fonts : plus aucune adresse IP de visiteur envoyée à Google. Elles se chargent à la demande, seulement pour le thème affiché. Le kit React passe par les paquets @fontsource.
+
 ## v3 (novembre 2026)
 
 Thème Zénith : soleil et lune en temps réel, météo Open-Meteo, vent sur quatre niveaux, prévisions à six heures, et une vitre vivante (gouttes, givre, buée à essuyer, éclairs).

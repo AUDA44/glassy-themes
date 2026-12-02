@@ -4,6 +4,9 @@ import { GLASSY_BASE_FONTS, GLASSY_DEFAULT_THEME, GLASSY_THEMES } from "./themes
 import { GLASSY_CONFIG } from "./glassy.config";
 import { currentSeason } from "./season";
 import type { GlassyEffectsConfig, GlassyMode, GlassyRender, GlassyResolvedMode } from "./types";
+import "./fonts"; // polices auto-hébergées (Fontsource), sans requête vers Google Fonts
+/** Service de polices externe (ex. "https://fonts.googleapis.com/css2?"). null = auto-hébergé, recommandé pour le RGPD. */
+const FONT_CDN: string | null = null;
 
 const KEY = { theme: "glassy-theme", mode: "glassy-mode", render: "glassy-render", gi: "glassy-gi", effects: "glassy-effects", decors: "glassy-decors", season: "glassy-season", override: "glassy-season-override", eco: "glassy-eco" } as const;
 const MODES: GlassyMode[] = ["system", "light", "dark"];
@@ -23,11 +26,12 @@ function systemMode(): GlassyResolvedMode {
   return typeof window !== "undefined" && window.matchMedia?.("(prefers-color-scheme: light)").matches ? "light" : "dark";
 }
 function loadFonts(spec?: string): void {
+  if (!FONT_CDN) return; // polices auto-hébergées : voir ./fonts
   if (!spec || loadedFonts.has(spec) || typeof document === "undefined") return;
   loadedFonts.add(spec);
   const link = document.createElement("link");
   link.rel = "stylesheet";
-  link.href = `https://fonts.googleapis.com/css2?${spec}&display=swap`;
+  link.href = `${FONT_CDN}${spec}&display=swap`;
   document.head.appendChild(link);
 }
 interface ThemeProviderProps {

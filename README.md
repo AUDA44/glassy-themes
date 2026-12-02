@@ -8,7 +8,7 @@ Démo en ligne : https://auda44.github.io/glassy-themes/
 
 ## Ce qu'il y a dedans
 
-La démo est un faux tableau de bord qui a l'air vivant : les chiffres bougent, il y a un indicateur « en direct », des notifications, un menu latéral repliable et une barre d'onglets sur mobile. Tout tient dans `index.html`, sans serveur ni build. On peut l'ouvrir en double-cliquant dessus.
+La démo est un faux tableau de bord qui a l'air vivant : les chiffres bougent, il y a un indicateur « en direct », des notifications, un menu latéral repliable et une barre d'onglets sur mobile. Tout tient dans `index.html` et le dossier `fonts/`, sans serveur ni build. On peut l'ouvrir en double-cliquant dessus. Aucune donnée ne part chez Google : les polices sont hébergées avec le projet.
 
 Les thèmes sont rangés par familles : essentiels, ambiances, cinéma, cartoon et BD, arts graphiques, sport, saisons et fêtes (avec bascule automatique selon la date), accessibilité. Chacun passe le contraste WCAG AA en clair comme en sombre, et un rapport le vérifie dans l'onglet Créer.
 
@@ -50,6 +50,7 @@ Le code de ce dépôt, lui, est sous licence MIT : vous pouvez l'utiliser, le mo
 
 ```
 index.html               la démo complète (100 thèmes, créateur, exports)
+fonts/                   polices auto-hébergées et leurs licences
 glassy-kit/              kit React + TypeScript prêt à installer
 prompt-vibe-coding.md    exemple de prompt exporté
 docs/captures/           les images de ce README
@@ -57,6 +58,6 @@ docs/captures/           les images de ce README
 
 ## Remerciements
 
-Le style du menu latéral s'inspire d'un visuel « Glassy SideBar V5 » vu sur TikTok. Les calculs de position du soleil et de la lune reprennent les formules publiées par Vladimir Agafonkin dans [SunCalc](https://github.com/mourner/suncalc) (licence BSD-2, voir [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)). Polices servies par Google Fonts, sous licence SIL Open Font License.
+Le style du menu latéral s'inspire d'un visuel « Glassy SideBar V5 » vu sur TikTok. Les calculs de position du soleil et de la lune reprennent les formules publiées par Vladimir Agafonkin dans [SunCalc](https://github.com/mourner/suncalc) (licence BSD-2, voir [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)). Les polices sont auto-hébergées dans `fonts/` (licences SIL Open Font License ou Apache 2.0) : aucune requête ne part vers Google Fonts.
 
 Fait par David Audiger, à Nantes. Les retours et les idées de thèmes sont bienvenus dans les issues.

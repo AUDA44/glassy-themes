@@ -37,6 +37,7 @@ src/theme/ThemeSwitcher.tsx
 src/theme/cinema.ts
 src/theme/decors.ts
 src/theme/effects.ts
+src/theme/fonts.ts
 src/theme/glassy.config.ts
 src/theme/icons.tsx
 src/theme/init-script.ts
@@ -74,43 +75,48 @@ tailwind.glassy.preset.cjs
 - Tailwind v3 : ajoute `presets: [require("./tailwind.glassy.preset.cjs")]` au `tailwind.config` sans retirer la configuration existante.
 - Tailwind v4 : importe en plus `./styles/glassy-tailwind-v4.css` **après** `glassy-themes.css`.
 
-## Étape 5 · Script anti-flash
+## Étape 5 · Polices
+
+- Installe les polices auto-hébergées (le kit les importe dans `src/theme/fonts.ts`, chargé par `ThemeProvider`) : `npm i @fontsource/manrope @fontsource/cinzel @fontsource/dm-serif-display @fontsource/dm-sans @fontsource/fraunces @fontsource/montserrat @fontsource/nunito @fontsource/creepster @fontsource/bebas-neue @fontsource/space-grotesk @fontsource/orbitron @fontsource/shippori-mincho @fontsource/playfair-display @fontsource/inter-tight @fontsource/cormorant-garamond @fontsource/bodoni-moda @fontsource/jost @fontsource/limelight @fontsource/fredoka @fontsource/exo-2 @fontsource/press-start-2p @fontsource/abril-fatface @fontsource/atkinson-hyperlegible @fontsource/rye @fontsource/lora @fontsource/chakra-petch @fontsource/shrikhand @fontsource/vt323 @fontsource/luckiest-guy @fontsource/bangers @fontsource/patrick-hand @fontsource/dela-gothic-one @fontsource/zen-maru-gothic @fontsource/chewy @fontsource/michroma @fontsource/bungee @fontsource/rubik @fontsource/archivo-black @fontsource/archivo @fontsource/architects-daughter @fontsource/jetbrains-mono @fontsource/cinzel-decorative @fontsource/cabin-sketch @fontsource/baloo-2`.
+- Supprime tout lien vers `fonts.googleapis.com` ou `fonts.gstatic.com` déjà présent : les polices ne doivent plus passer par Google (RGPD).
+
+## Étape 6 · Script anti-flash
 
 - Le contenu de la constante `glassyInitScript` (fichier `init-script.ts`) doit s’exécuter dans `<head>` avant tout autre script.
 - Vite : `<script>…</script>` inline dans `index.html` (copie le texte de la constante, pas l’import).
 - Next.js : dans `app/layout.tsx`, `<script dangerouslySetInnerHTML={{ __html: glassyInitScript }} />` dans `<head>`, et `suppressHydrationWarning` sur `<html>`.
 
-## Étape 6 · Brancher les composants
+## Étape 7 · Brancher les composants
 
 - Enveloppe toute l’application, au plus haut niveau, avec : `<ThemeProvider>`, `<GlassyBackground />`, `<GlassyEffects />`, `<GlassyDecor />`, `<GlassySky />` (les trois derniers juste à l’intérieur de `<ThemeProvider>`, avant le contenu).
 - Next.js App Router : crée un composant client `GlassyProviders` qui contient tout cela, et utilise-le dans `app/layout.tsx`.
 - Le contenu de l’appli doit être au-dessus des calques décoratifs : conteneur principal en `position: relative; z-index: 1`, avec la classe `glassy-app`.
 - Inspire-toi de `glassy-kit/App.example.tsx`.
 
-## Étape 7 · Menu
+## Étape 8 · Menu
 
 - Remplace la navigation actuelle par `<GlassySidebar>` en reprenant **toutes** les pages existantes, dans le même ordre, regroupées en 2 ou 3 sections.
 - Icônes intégrées : `home`, `grid`, `zap`, `wallet`, `calendar`, `message`, `layers`, `chart`, `users`, `folder`, `bell`, `gear`, `search`, `sun`, `moon`, `more` ; sinon passe une icône existante du projet (lucide-react…).
 - `activeKey` = page courante (selon le routeur), `onNavigate` = navigation du routeur (`useNavigate`, `useRouter`…).
 - `mobileTabs` = les 4 pages principales ; `brand` et `user` avec les vraies données si elles existent (sinon laisse vides).
 
-## Étape 8 · Appliquer le verre
+## Étape 9 · Appliquer le verre
 
 - Cartes, panneaux, modales : remplace le fond opaque par la classe `glass` (garde le padding et la mise en page).
 - Grilles de cartes : conteneur `glass-group`. Cartes d’indicateurs : attribut `data-tilt`. Une seule carte mise en avant : `glass-aurora`.
 - Remplace les couleurs codées en dur par les variables (`var(--g-accent)`, `var(--g-text)`, `var(--g-muted)`…) ou les classes shadcn.
 
-## Étape 9 · Réglages
+## Étape 10 · Réglages
 
 - Ajoute `<ThemeSwitcher />` dans la page Paramètres (crée une section « Apparence » si besoin).
 
-## Étape 10 · Thème Zénith
+## Étape 11 · Thème Zénith
 
 - Ajoute `<GlassySkyPill />` dans l’en-tête (à droite) ; elle n’apparaît qu’avec le thème Zénith.
 - La météo vient d’Open-Meteo (sans clé). **Usage non commercial uniquement** en version gratuite : si l’application est payante, demande-moi s’il faut passer `liveWeather={false}` à `<GlassySky />` et à `<GlassySkyPill />`.
 - Si l’application a une Content Security Policy, autorise `https://api.open-meteo.com` et `https://geocoding-api.open-meteo.com` dans `connect-src`.
 
-## Étape 11 · Vérifier
+## Étape 12 · Vérifier
 
 - [ ] `npm run build` (ou équivalent) sans erreur ni avertissement TypeScript nouveau.
 - [ ] Changement de thème et de mode sans flash au rechargement.
@@ -119,7 +125,7 @@ tailwind.glassy.preset.cjs
 - [ ] Animations coupées avec `prefers-reduced-motion`.
 - [ ] Toutes les pages et fonctions marchent comme avant (connexion, données, formulaires).
 
-## Étape 12 · Ranger
+## Étape 13 · Ranger
 
 - Déplace `glassy-kit/README.md` vers `docs/glassy.md`, puis supprime le dossier `glassy-kit/`.
 - Résume-moi : stack détectée, fichiers créés, fichiers modifiés, points à ajuster.

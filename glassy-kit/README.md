@@ -1,6 +1,6 @@
 # Kit Glassy — React / Tailwind / shadcn
 
-Exporté le 01/12/2026 · 98 thème(s) · clair + sombre.
+Exporté le 02/12/2026 · 98 thème(s) · clair + sombre.
 
 > **Installation automatique** : déposez ce dossier `glassy-kit/` dans les sources du projet, puis collez le contenu de `PROMPT-INSTALLATION.md` dans Lovable, Claude Code ou Cursor.
 
@@ -19,7 +19,7 @@ Exporté le 01/12/2026 · 98 thème(s) · clair + sombre.
 
 ## Installation
 
-1. Copier `src/` et `tailwind.glassy.preset.cjs` dans le projet.
+1. Copier `src/` et `tailwind.glassy.preset.cjs` dans le projet, puis installer les polices auto-hébergées : `npm i @fontsource/manrope @fontsource/cinzel @fontsource/dm-serif-display @fontsource/dm-sans @fontsource/fraunces @fontsource/montserrat @fontsource/nunito @fontsource/creepster @fontsource/bebas-neue @fontsource/space-grotesk @fontsource/orbitron @fontsource/shippori-mincho @fontsource/playfair-display @fontsource/inter-tight @fontsource/cormorant-garamond @fontsource/bodoni-moda @fontsource/jost @fontsource/limelight @fontsource/fredoka @fontsource/exo-2 @fontsource/press-start-2p @fontsource/abril-fatface @fontsource/atkinson-hyperlegible @fontsource/rye @fontsource/lora @fontsource/chakra-petch @fontsource/shrikhand @fontsource/vt323 @fontsource/luckiest-guy @fontsource/bangers @fontsource/patrick-hand @fontsource/dela-gothic-one @fontsource/zen-maru-gothic @fontsource/chewy @fontsource/michroma @fontsource/bungee @fontsource/rubik @fontsource/archivo-black @fontsource/archivo @fontsource/architects-daughter @fontsource/jetbrains-mono @fontsource/cinzel-decorative @fontsource/cabin-sketch @fontsource/baloo-2` (aucune requête vers Google Fonts).
 2. Dans `src/index.css`, en premier : `@import "./styles/glassy-themes.css";` puis `@import "./styles/glassy-effects.css";`, `@import "./styles/glassy-nav.css";`, `@import "./styles/glassy-decors.css";`. Supprimer les blocs `:root` et `.dark` générés par shadcn.
 3. Tailwind v3 : `presets: [require("./tailwind.glassy.preset.cjs")]`. Tailwind v4 : importer `glassy-tailwind-v4.css` après les thèmes.
 4. Dans `index.html`, coller `glassyInitScript` (fichier `init-script.ts`) dans un `<script>` du `<head>`.

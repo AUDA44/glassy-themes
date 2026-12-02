@@ -31,7 +31,7 @@ OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ## Polices
 
-Les polices sont chargées depuis Google Fonts et ne sont pas redistribuées dans ce dépôt. Elles sont sous licence SIL Open Font License 1.1.
+Les polices sont hébergées dans le dossier `fonts/` (sous-ensemble latin, woff2, issues de Fontsource) : la démo n'envoie aucune requête à Google Fonts. Elles sont sous licence SIL Open Font License 1.1 ou Apache 2.0. Le détail par police est dans [fonts/LICENCES.md](fonts/LICENCES.md), et chaque sous-dossier contient le fichier LICENSE d'origine. Le kit React les installe via les paquets npm @fontsource.
 
 ## Données météo
 

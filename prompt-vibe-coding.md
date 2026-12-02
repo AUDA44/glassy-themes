@@ -13,10 +13,18 @@ Applique le design system « Glassy · Glassy » (glassmorphism : cartes en verr
 
 - `glassy` : Glassy (Essentiels · Violet, menthe, rose)
 
-## Étape 1 · Polices (dans <head>)
+## Étape 1 · Polices (auto-hébergées, sans Google Fonts)
 
-```html
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+Installe-les avec Fontsource et importe-les au point d’entrée (`main.tsx` ou `app/layout.tsx`). Aucun lien vers `fonts.googleapis.com` : les adresses IP des visiteurs ne doivent pas partir chez Google (RGPD). Site sans npm : télécharge les mêmes fichiers woff2 sur fontsource.org et sers-les toi-même.
+
+```js
+npm i @fontsource/manrope
+
+import "@fontsource/manrope/400.css";
+import "@fontsource/manrope/500.css";
+import "@fontsource/manrope/600.css";
+import "@fontsource/manrope/700.css";
+import "@fontsource/manrope/800.css";
 ```
 
 ## Étape 2 · Variables (copie exacte, dans le CSS global)

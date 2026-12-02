@@ -1,4 +1,4 @@
-// Généré par Glassy le 01/12/2026. Ne pas modifier à la main : réexportez depuis le fichier HTML.
+// Généré par Glassy le 02/12/2026. Ne pas modifier à la main : réexportez depuis le fichier HTML.
 import type { GlassySeason, GlassyTheme } from "./types";
 
 export type { GlassyMode, GlassyResolvedMode, GlassyTheme } from "./types";
